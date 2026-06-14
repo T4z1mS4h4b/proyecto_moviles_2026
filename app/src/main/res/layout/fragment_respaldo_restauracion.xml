@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tv_title_respaldo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Respaldo y Restauración"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_desc_respaldo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Guarda tus eventos en la nube o restáuralos desde Dropbox o Google Drive."
+        app:layout_constraintTop_toBottomOf="@id/tv_title_respaldo" />
+
+    <Button
+        android:id="@+id/btn_respaldo_dropbox"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Respaldar en Dropbox"
+        app:icon="@drawable/ic_backup"
+        app:layout_constraintTop_toBottomOf="@id/tv_desc_respaldo" />
+
+    <Button
+        android:id="@+id/btn_respaldo_drive"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Respaldar en Google Drive"
+        app:icon="@drawable/ic_backup"
+        app:layout_constraintTop_toBottomOf="@id/btn_respaldo_dropbox" />
+
+    <Button
+        android:id="@+id/btn_restaurar_dropbox"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Restaurar desde Dropbox"
+        app:icon="@drawable/ic_restore"
+        app:layout_constraintTop_toBottomOf="@id/btn_respaldo_drive" />
+
+    <Button
+        android:id="@+id/btn_restaurar_drive"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Restaurar desde Google Drive"
+        app:icon="@drawable/ic_restore"
+        app:layout_constraintTop_toBottomOf="@id/btn_restaurar_dropbox" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

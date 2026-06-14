@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.proyecto.InicioFragment"
+        android:label="Inicio"
+        tools:layout="@layout/fragment_inicio" />
+
+    <fragment
+        android:id="@+id/nav_add_event"
+        android:name="com.example.proyecto.AddEventFragment"
+        android:label="Añadir Evento"
+        tools:layout="@layout/fragment_add_event" />
+
+    <fragment
+        android:id="@+id/nav_consult"
+        android:name="com.example.proyecto.ConsultasFragment"
+        android:label="Consultas"
+        tools:layout="@layout/fragment_consultas" />
+
+    <fragment
+        android:id="@+id/nav_calendar"
+        android:name="com.example.proyecto.CalendarioFragment"
+        android:label="Calendario"
+        tools:layout="@layout/fragment_calendario" />
+
+    <fragment
+        android:id="@+id/nav_backup"
+        android:name="com.example.proyecto.RespaldoFragment"
+        android:label="Respaldo"
+        tools:layout="@layout/fragment_respaldo_restauracion" />
+
+    <fragment
+        android:id="@+id/nav_about"
+        android:name="com.example.proyecto.AboutFragment"
+        android:label="Acerca de"
+        tools:layout="@layout/fragment_acerca_de" />
+
+</navigation>
