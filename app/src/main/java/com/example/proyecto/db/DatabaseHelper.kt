@@ -131,4 +131,24 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         }
         return db.update(TABLE_EVENTOS, values, "$COLUMN_ID=?", arrayOf(id.toString()))
     }
+
+    fun updateEvento(evento: Evento): Int {
+        val db = this.writableDatabase
+        val values = ContentValues().apply {
+            put(COLUMN_CATEGORIA, evento.categoria)
+            put(COLUMN_FECHA, evento.fecha)
+            put(COLUMN_HORA, evento.hora)
+            put(COLUMN_DESCRIPCION, evento.descripcion)
+            put(COLUMN_ESTATUS, evento.estatus)
+            put(COLUMN_UBICACION, evento.ubicacion)
+            put(COLUMN_CONTACTO, evento.contacto)
+            put(COLUMN_RECORDATORIO, evento.recordatorio)
+        }
+        return db.update(TABLE_EVENTOS, values, "$COLUMN_ID=?", arrayOf(evento.id.toString()))
+    }
+
+    fun deleteEvento(id: Int): Int {
+        val db = this.writableDatabase
+        return db.delete(TABLE_EVENTOS, "$COLUMN_ID=?", arrayOf(id.toString()))
+    }
 }

@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.proyecto.adapter.EventoAdapter
 import com.example.proyecto.db.DatabaseHelper
-import com.example.proyecto.model.Evento
-import java.util.Calendar
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 class InicioFragment : Fragment() {
 
@@ -29,7 +29,15 @@ class InicioFragment : Fragment() {
         val rvEventos: RecyclerView = view.findViewById(R.id.rv_eventos_inicio)
         rvEventos.layoutManager = LinearLayoutManager(requireContext())
         
-        val listaEventos = dbHelper.getAllEventos()
+        val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+        val today = LocalDate.now()
+        val in4Days = today.plusDays(4)
+        
+        val listaEventos = dbHelper.getEventosFiltrados(
+            null, 
+            formatter.format(today), 
+            formatter.format(in4Days)
+        )
         
         adapter = EventoAdapter(listaEventos, 
             onMapClick = { evento -> Toast.makeText(context, "Ubicación: ${evento.ubicacion}", Toast.LENGTH_SHORT).show() },

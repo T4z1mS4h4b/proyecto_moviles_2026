@@ -42,8 +42,32 @@ class MainActivity : AppCompatActivity() {
         )
 
         setupActionBarWithNavController(navController, appBarConfiguration)
-        navView.setupWithNavController(navController)
+        
+        // Setup BottomNavigationView
         bottomNav.setupWithNavController(navController)
+        bottomNav.setOnItemSelectedListener { item ->
+            if (item.itemId == R.id.nav_exit) {
+                finishAffinity()
+                true
+            } else {
+                androidx.navigation.ui.NavigationUI.onNavDestinationSelected(item, navController)
+            }
+        }
+
+        // Setup NavigationView (Drawer)
+        navView.setupWithNavController(navController)
+        navView.setNavigationItemSelectedListener { item ->
+            if (item.itemId == R.id.nav_exit) {
+                finishAffinity()
+                true
+            } else {
+                val handled = androidx.navigation.ui.NavigationUI.onNavDestinationSelected(item, navController)
+                if (handled) {
+                    drawerLayout.closeDrawer(androidx.core.view.GravityCompat.START)
+                }
+                handled
+            }
+        }
 
         // Add this to handle the hamburger icon click manually if setupActionBarWithNavController isn't enough
         toolbar.setNavigationOnClickListener {

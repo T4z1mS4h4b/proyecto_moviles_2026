@@ -15,11 +15,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <CalendarView
+    <com.kizitonwose.calendar.view.CalendarView
         android:id="@+id/calendar_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        app:cv_dayViewResource="@layout/calendar_day_layout"
         app:layout_constraintTop_toBottomOf="@id/tv_title_calendario" />
 
     <TextView

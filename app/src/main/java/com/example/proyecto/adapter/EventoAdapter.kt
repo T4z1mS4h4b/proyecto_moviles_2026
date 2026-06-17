@@ -12,7 +12,9 @@ import com.example.proyecto.model.Evento
 class EventoAdapter(
     private var events: List<Evento>,
     private val onMapClick: (Evento) -> Unit,
-    private val onContactClick: (Evento) -> Unit
+    private val onContactClick: (Evento) -> Unit,
+    private val onEditClick: ((Evento) -> Unit)? = null,
+    private val onDeleteClick: ((Evento) -> Unit)? = null
 ) : RecyclerView.Adapter<EventoAdapter.EventoViewHolder>() {
 
     class EventoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -23,6 +25,8 @@ class EventoAdapter(
         val tvDescripcion: TextView = view.findViewById(R.id.item_tv_descripcion)
         val btnMap: ImageButton = view.findViewById(R.id.item_btn_map)
         val btnContact: ImageButton = view.findViewById(R.id.item_btn_contact)
+        val btnEdit: ImageButton = view.findViewById(R.id.item_btn_edit)
+        val btnDelete: ImageButton = view.findViewById(R.id.item_btn_delete)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EventoViewHolder {
@@ -41,6 +45,12 @@ class EventoAdapter(
 
         holder.btnMap.setOnClickListener { onMapClick(event) }
         holder.btnContact.setOnClickListener { onContactClick(event) }
+        
+        holder.btnEdit.visibility = if (onEditClick != null) View.VISIBLE else View.GONE
+        holder.btnDelete.visibility = if (onDeleteClick != null) View.VISIBLE else View.GONE
+        
+        holder.btnEdit.setOnClickListener { onEditClick?.invoke(event) }
+        holder.btnDelete.setOnClickListener { onDeleteClick?.invoke(event) }
     }
 
     override fun getItemCount() = events.size
