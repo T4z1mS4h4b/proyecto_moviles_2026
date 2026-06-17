@@ -22,45 +22,47 @@
         android:text="Consulta:"
         android:textColor="@color/black" />
 
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/toggle_group_consulta_tipo"
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        app:singleSelection="true">
+        android:scrollbars="none">
 
-        <Button
-            android:id="@+id/btn_por_rango"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggle_group_consulta_tipo"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Por rango" />
+            app:singleSelection="true">
 
-        <Button
-            android:id="@+id/btn_por_anio"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Por año" />
+            <Button
+                android:id="@+id/btn_por_rango"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Por rango" />
 
-        <Button
-            android:id="@+id/btn_por_dia"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Por día" />
+            <Button
+                android:id="@+id/btn_por_anio"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Por año" />
 
-        <Button
-            android:id="@+id/btn_por_mes"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Por mes" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
+            <Button
+                android:id="@+id/btn_por_dia"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Por día" />
+
+            <Button
+                android:id="@+id/btn_por_mes"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Por mes" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+    </HorizontalScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -73,11 +75,13 @@
             android:layout_width="80dp"
             android:layout_height="wrap_content"
             android:text="Categoría:"
-            android:textColor="@color/black" />
+            android:textColor="@color/black"
+            android:textStyle="bold" />
 
         <HorizontalScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
 
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggle_group_categoria_filtro"
@@ -101,7 +105,7 @@
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Entrega de Proyecto" />
+                    android:text="Entrega de proyecto" />
 
                 <Button
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -113,7 +117,7 @@
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Otro" />
+                    android:text="Otros" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
         </HorizontalScrollView>
     </LinearLayout>
@@ -138,10 +142,13 @@
                 android:textColor="@color/black" />
 
             <EditText
+                android:id="@+id/et_fecha_inicial"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/edittext_border"
-                android:hint="01/05/2018"
+                android:hint="Seleccionar fecha..."
+                android:focusable="false"
+                android:clickable="true"
                 android:padding="8dp" />
         </LinearLayout>
 
@@ -159,10 +166,13 @@
                 android:textColor="@color/black" />
 
             <EditText
+                android:id="@+id/et_fecha_final"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/edittext_border"
-                android:hint="12/05/2018"
+                android:hint="Seleccionar fecha..."
+                android:focusable="false"
+                android:clickable="true"
                 android:padding="8dp" />
         </LinearLayout>
     </LinearLayout>
@@ -172,69 +182,33 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:backgroundTint="#E0E0E0"
-        android:text="Consultar"
-        android:textColor="@color/black" />
+        android:backgroundTint="?attr/colorPrimary"
+        android:text="CONSULTAR"
+        android:textColor="@color/white" />
 
     <EditText
+        android:id="@+id/et_busqueda_texto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:background="@drawable/edittext_border"
         android:drawableStart="@drawable/ic_search"
         android:drawablePadding="8dp"
-        android:hint="Buscar..."
+        android:hint="Búsqueda rápida..."
         android:padding="8dp" />
 
-    <!-- Table Header -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:background="#F0F0F0"
-        android:orientation="horizontal"
-        android:padding="8dp">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.2"
-            android:text="Fecha"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.8"
-            android:text="Hora"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Categoria"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Status"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.5"
-            android:text="Descripción"
-            android:textStyle="bold" />
-    </LinearLayout>
+        android:text="Resultados:"
+        android:textStyle="bold" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_resultados"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>

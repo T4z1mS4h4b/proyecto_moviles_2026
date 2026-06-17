@@ -6,11 +6,97 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 
+import android.app.DatePickerDialog
+import android.widget.*
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.proyecto.adapter.EventoAdapter
+import com.example.proyecto.db.DatabaseHelper
+import com.example.proyecto.model.Evento
+import com.google.android.material.button.MaterialButtonToggleGroup
+import java.util.*
+
 class ConsultasFragment : Fragment() {
+
+    private lateinit var dbHelper: DatabaseHelper
+    private lateinit var adapter: EventoAdapter
+    private var categoriaFiltro: String? = null
+    private lateinit var etFechaInicial: EditText
+    private lateinit var etFechaFinal: EditText
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_consultas, container, false)
+        val view = inflater.inflate(R.layout.fragment_consultas, container, false)
+        dbHelper = DatabaseHelper(requireContext())
+        
+        val rvResultados: RecyclerView = view.findViewById(R.id.rv_resultados)
+        val btnConsultar: Button = view.findViewById(R.id.btn_consultar_action)
+        val toggleCategoria: MaterialButtonToggleGroup = view.findViewById(R.id.toggle_group_categoria_filtro)
+        etFechaInicial = view.findViewById(R.id.et_fecha_inicial)
+        etFechaFinal = view.findViewById(R.id.et_fecha_final)
+        
+        rvResultados.layoutManager = LinearLayoutManager(requireContext())
+        
+        // Cargar todos inicialmente
+        val listaInicial = dbHelper.getAllEventos()
+        adapter = EventoAdapter(listaInicial,
+            onMapClick = { evento -> Toast.makeText(context, "Mapa: ${evento.ubicacion}", Toast.LENGTH_SHORT).show() },
+            onContactClick = { evento -> Toast.makeText(context, "Contacto: ${evento.contacto}", Toast.LENGTH_SHORT).show() }
+        )
+        rvResultados.adapter = adapter
+
+        // Configurar Calendarios al hacer click en los campos de fecha
+        etFechaInicial.setOnClickListener { mostrarDatePicker(etFechaInicial) }
+        etFechaFinal.setOnClickListener { mostrarDatePicker(etFechaFinal) }
+
+        toggleCategoria.addOnButtonCheckedListener { group, checkedId, isChecked ->
+            if (isChecked) {
+                val button: Button = group.findViewById(checkedId)
+                categoriaFiltro = button.text.toString()
+            } else {
+                categoriaFiltro = null
+            }
+        }
+
+        btnConsultar.setOnClickListener {
+            val fechaIn = etFechaInicial.text.toString()
+            val fechaFi = etFechaFinal.text.toString()
+            
+            // Lógica de filtrado más flexible
+            val resultados = if (categoriaFiltro != null || fechaIn.isNotEmpty() || fechaFi.isNotEmpty()) {
+                dbHelper.getEventosFiltrados(
+                    categoriaFiltro, 
+                    if (fechaIn.isEmpty()) null else fechaIn, 
+                    if (fechaFi.isEmpty()) null else fechaFi
+                )
+            } else {
+                dbHelper.getAllEventos()
+            }
+            
+            adapter.updateEvents(resultados)
+            if (resultados.isEmpty()) {
+                Toast.makeText(context, "No se encontraron eventos", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "Se encontraron ${resultados.size} eventos", Toast.LENGTH_SHORT).show()
+            }
+        }
+        
+        return view
+    }
+
+    private fun mostrarDatePicker(editText: EditText) {
+        val calendar = Calendar.getInstance()
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val dpd = DatePickerDialog(requireContext(), { _, selectedYear, selectedMonth, selectedDay ->
+            val fecha = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay)
+            editText.setText(fecha)
+        }, year, month, day)
+        
+        dpd.show()
     }
 }
